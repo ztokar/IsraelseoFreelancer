@@ -48,7 +48,7 @@ export const FOLD_CARDS: Record<string, FoldCard[]> = {
   ],
   '/how-to-market-on-reddit': [
     { id: 'without-getting-banned', from: ['/how-to-promote-on-reddit-without-getting-banned', '/how-to-market-on-reddit-without-getting-banned'], h: 'How to market on Reddit without getting banned', p: [
-      'Help first and sell almost never. What gets accounts banned: links or pitches before giving any value, the same post across many subreddits, ignoring self-promotion rules, and new accounts that only talk about themselves.',
+      'Help first and sell almost never. What gets accounts banned: links or pitches before giving any value, the same post across many subreddits, ignoring self-promotion rules, and new accounts that only talk about themselves. I also offer a [Reddit posting service](/reddit-posting-service).',
       'Before writing, read the rules, the pinned posts, flair requirements and recent top posts. Answer questions, share real experience, and mention your brand only when it helps the person.',
     ] },
     { id: 'find-subreddits', from: ['/how-to-find-subreddits-for-marketing'], h: 'How to find subreddits for marketing', p: [

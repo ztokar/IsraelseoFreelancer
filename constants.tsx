@@ -932,7 +932,7 @@ export const REDDIT_SUPPORT_PAGES: SupportPage[] = [
       {
         heading: 'Where the leads actually come from',
         body: [
-          'The leads come from threads where buyers compare tools, complain about a problem, or ask for a recommendation. A helpful comment that names your product only when it truly fits earns trust. A drop-in ad gets removed.',
+          'The leads come from threads where buyers compare tools, complain about a problem, or ask for a recommendation. A helpful comment that names your product only when it truly fits earns trust. A drop-in ad gets removed. I also do B2B SEO.',
         ],
         bullets: ['Recommendation and "what do you use" threads', 'Complaint threads about a competitor', 'Questions your product genuinely solves'],
       },
@@ -953,7 +953,7 @@ export const REDDIT_SUPPORT_PAGES: SupportPage[] = [
       {
         heading: 'How to choose for your goal',
         body: [
-          'LinkedIn works when you know the exact company and title you want. Reddit works when buyers are openly asking which tool to pick. A Reddit thread also keeps working after you post, because it can rank in Google and get quoted by AI, which a LinkedIn post rarely does.',
+          'LinkedIn works when you know the exact company and title you want. Reddit works when buyers are openly asking which tool to pick. A Reddit thread also keeps working after you post, because it can rank in Google and get quoted by AI, which a LinkedIn post rarely does. I also do B2B SEO.',
         ],
         bullets: ['Pick LinkedIn for account targeting and brand authority', 'Pick Reddit for buyer research and warm inbound', 'Reddit posts can rank in Google and feed AI answers'],
       },
@@ -1016,7 +1016,7 @@ export const REDDIT_SUPPORT_PAGES: SupportPage[] = [
       {
         heading: 'A simple way to keep watch',
         body: [
-          'Once a week, look up your brand, your product names, and a couple of competitors. The threads that rank in Google or get quoted by AI are the ones that matter most. From there, decide where an honest reply or a stronger page would actually help.',
+          'Once a week, look up your brand, your product names, and a couple of competitors. The threads that rank in Google or get quoted by AI are the ones that matter most. From there, decide where an honest reply or a stronger page would actually help. I also offer a Reddit posting service.',
         ],
         bullets: ['Look up your brand and product names each week', 'Flag the threads that rank in Google', 'Reply honestly only where it adds value'],
       },
@@ -1037,7 +1037,7 @@ export const REDDIT_SUPPORT_PAGES: SupportPage[] = [
       {
         heading: 'Which one fits your goal',
         body: [
-          'Ads are the right call when you want to test a message or push a launch fast. For trust, search rankings, and real recommendations, organic posting wins. Most brands do best leading with organic, then putting a little paid spend behind whatever already lands.',
+          'Ads are the right call when you want to test a message or push a launch fast. For trust, search rankings, and real recommendations, organic posting wins. Most brands do best leading with organic, then putting a little paid spend behind whatever already lands. I also offer a Reddit posting service.',
         ],
         bullets: ['Ads: fast and controllable, but they stop when the budget does', 'Organic: slower to build, yet it ranks and gets cited by AI', 'A good mix leads with organic and amplifies with ads'],
       },

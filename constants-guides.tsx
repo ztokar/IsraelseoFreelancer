@@ -100,7 +100,7 @@ export const GUIDE_PAGES: GuidePageData[] = [
     ],
     faqs: [
       { q: 'Do I need a separate GEO strategy for AI Overviews?', a: 'Mostly no. Google itself says normal SEO is the way in. A few things help on top, like answering follow-ups and being quotable, but there is no separate magic. See [is GEO the new SEO](/aeo-vs-geo-vs-seo#new-seo).' },
-      { q: 'Why did my ranking page not appear in the AI Overview?', a: 'AI Overviews are selective and change often. Ranking is the requirement, not a promise. Pages that answer the exact question cleanly and cover the follow-ups get pulled in more often.' },
+      { q: 'Why did my ranking page not appear in the AI Overview?', a: 'AI Overviews are selective and change often. Ranking is the requirement, not a promise. Pages that answer the exact question cleanly and cover the follow-ups get pulled in more often. For Google rankings, I also work as an [SEO freelancer](/seo-services-israel).' },
       { q: 'Does appearing in an AI Overview cost me clicks?', a: 'Sometimes. That is why I focus on questions where being the cited brand still drives action, and pair it with pages that earn the click and the lead.' },
     ],
     related: [
@@ -277,7 +277,7 @@ export const GUIDE_PAGES: GuidePageData[] = [
     ],
     faqs: [
       { q: 'Is AEO the same as generative engine optimization?', a: 'They overlap. AEO targets answer boxes and direct answers; generative engine optimization targets being named inside AI tools. Both reward clear, quotable, trusted content. See [what is generative engine optimization](/what-is-generative-engine-optimization).' },
-      { q: 'Does AEO replace SEO?', a: 'No. AEO sits on top of solid SEO. You still need to be relevant and trusted to win the answer in the first place.' },
+      { q: 'Does AEO replace SEO?', a: 'No. AEO sits on top of solid SEO. You still need to be relevant and trusted to win the answer in the first place. For Google rankings, I also work as an [SEO freelancer](/seo-services-israel).' },
       { q: 'What content wins answers fastest?', a: 'Pages that answer one clear question up front, then cover the natural follow-ups, with real specifics. That is the format I write in.' },
     ],
     related: [
@@ -472,7 +472,7 @@ export const GUIDE_PAGES: GuidePageData[] = [
       },
     ],
     faqs: [
-      { q: 'Can I control whether my Reddit post ranks?', a: 'You can stack the odds with the right title, subreddit, and a post that earns real engagement. You cannot force it, the same way you cannot force a #1 ranking.' },
+      { q: 'Can I control whether my Reddit post ranks?', a: 'You can stack the odds with the right title, subreddit, and a post that earns real engagement. You cannot force it, the same way you cannot force a #1 ranking. I also offer [Reddit posting services](/reddit-posting-service).' },
       { q: 'Do upvotes directly cause Google rankings?', a: 'Not directly, but upvotes and comments signal a useful thread, and useful threads tend to rank. Engagement and ranking move together.' },
       { q: 'Should the post mention my brand?', a: 'Only if it genuinely helps the discussion and follows the subreddit rules. See [how to promote on Reddit without getting banned](/how-to-market-on-reddit#without-getting-banned).' },
     ],

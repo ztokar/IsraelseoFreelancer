@@ -45,7 +45,7 @@ export const RedditSeoPage: React.FC = () => {
       <Section id="faq" h2="Questions people ask" tone="tint">
         <Faq items={[
           { q: 'Do Reddit links help SEO?', a: 'Not directly. Reddit links are nofollow. The value is the thread ranking in Google and being read by buyers and AI tools.' },
-          { q: 'Can a brand post on Reddit at all?', a: 'Yes, where the subreddit allows it and the post helps. Read the rules first; many subreddits limit self-promotion.' },
+          { q: 'Can a brand post on Reddit at all?', a: 'Yes, where the subreddit allows it and the post helps. Read the rules first; many subreddits limit self-promotion. I also offer a [Reddit posting service](/reddit-posting-service).' },
           { q: 'Does Reddit SEO help with ChatGPT?', a: 'Often, yes. AI answers lean on Reddit discussions, so honest mentions there can show up in what ChatGPT and AI Overviews say.' },
         ]} />
         <List items={['Account basics: [Reddit karma and account age](/reddit-karma-account-age).']} />

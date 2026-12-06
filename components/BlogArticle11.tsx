@@ -408,7 +408,7 @@ const BlogArticle11: React.FC = () => {
           </p>
 
           <p>
-            If you're an Israeli startup competing globally, content velocity is your unfair advantage, you can outpublish US competitors by moving faster with fewer resources. Claude Code makes that realistic.
+            If you're an Israeli startup competing globally, content velocity is your unfair advantage, you can outpublish US competitors by moving faster with fewer resources. Claude Code makes that realistic. I also offer <NavLink to="/b2b-seo-israel">B2B SEO services</NavLink>.
           </p>
         </section>
 

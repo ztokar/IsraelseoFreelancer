@@ -292,7 +292,7 @@ const chatgptSeo: ClaimContent = {
         'Not a fit: bulk AI content, or anyone who needs a guaranteed mention.',
       ] },
       { kind: 'faq', id: 'faq', h2: 'More questions owners ask', items: [
-        { id: 'vs-google', q: 'ChatGPT SEO or Google SEO?', a: 'Most of the work overlaps. ChatGPT search leans on pages that already rank in Google. The difference: more of your reputation has to live off your own site, in reviews, listings and threads.' },
+        { id: 'vs-google', q: 'ChatGPT SEO or Google SEO?', a: 'Most of the work overlaps. ChatGPT search leans on pages that already rank in Google. The difference: more of your reputation has to live off your own site, in reviews, listings and threads. For Google rankings, I also work as an [SEO freelancer](/seo-services-israel).' },
         { q: 'Can you guarantee ChatGPT will recommend my business?', a: 'No. Nobody controls a ChatGPT answer. I fix your pages and what the web says about you, and the monthly re-checks show if it’s working.' },
         { q: 'Is ChatGPT SEO the same as GEO, AEO or LLM SEO?', a: 'Mostly yes. They’re names for the same job. This page is the ChatGPT part of it.' },
         { q: 'Does it also help with Gemini, Perplexity and Google AI Overviews?', a: 'Yes. They lean on similar sources. My full [AI SEO services](/ai-seo-services) cover all four.' },
@@ -370,7 +370,7 @@ const wordpressSeo: ClaimContent = {
     blocks: [
       { kind: 'results', id: 'results', h2: 'Does WordPress SEO work? Here are my clients.', items: [RES.behfarLocal, RES.brett, RES.menachem], after: 'The Behfar Team’s site carried years of buildup. After a technical cleanup, schema and local content, it reached #1 for Midwood Brooklyn real estate (client figure). [Read the case study](/case-studies/behfar-team-real-estate-seo).' },
       { kind: 'text', id: 'included', h2: 'What do WordPress SEO services include?', answer: 'The work is done in your site. Not handed over as a list.', list: [
-        '**Technical SEO audit:** indexing, crawl errors, redirects, broken links, page speed and Core Web Vitals',
+        '[Technical SEO audit](/technical-seo-audit): indexing, crawl errors, redirects, broken links, page speed and Core Web Vitals',
         '**Cleanup:** thin, duplicate and leftover pages removed or merged, so Google sees the pages that matter',
         '**On-page SEO:** keyword research, title tags, meta descriptions, headings and internal linking on the pages that sell',
         '**Schema markup:** structured data for the business, its services, reviews and FAQs',
