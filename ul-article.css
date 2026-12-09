@@ -1,0 +1,53 @@
+/* The Unfair Links article layout (house-style.md section 6) in this site's dark colours (rb.css tokens).
+   Reading numbers kept: 640px column, 18px/1.6 text, ~19px between paragraphs, H2 52px above / 14px below,
+   tables 15px with thin lines, one banner card. Used by components/lean/ArticlePage.tsx. */
+.ulw{background:#06110b;overflow-x:clip}
+.ul-article{--ul-ink:#f3f8f5;--ul-ink-soft:#c5d3cb;--ul-link:#1ce480;--ul-accent:#1ce480;--ul-card:#0c1d14;--ul-card-ink:#f3f8f5;--ul-card-soft:#a9bdb2;--ul-line:#1d3a2a;
+  max-width:640px;margin:0 auto;padding:clamp(20px,4vw,44px) max(16px,4vw) clamp(56px,8vw,88px);box-sizing:content-box;color:var(--ul-ink-soft);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.6}
+.ul-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:500;color:var(--ul-link);text-decoration:none}
+.ul-back:hover{text-decoration:underline;text-underline-offset:3px}
+.ul-back:focus-visible,.ul-prose a:focus-visible,.ul-tool input:focus-visible{outline:2px solid var(--ul-link);outline-offset:3px;border-radius:2px}
+.ul-article h1{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:clamp(38px,6vw,54px);line-height:1.06;letter-spacing:-.03em;color:var(--ul-ink);margin:4px 0 28px;text-wrap:balance}
+.ul-cover{display:grid;grid-template-columns:1fr 1fr;background:var(--ul-card);margin:0 0 36px;border:1px solid var(--ul-line);border-radius:14px;overflow:hidden}
+.ul-cover-t{padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.ul-cover-t .r{display:block;width:34px;height:3px;background:var(--ul-accent)}
+.ul-cover-t p{margin:0}
+.ul-cover-t .k{font-size:13px;color:var(--ul-card-soft);line-height:1.4}
+.ul-cover-t .ct{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:clamp(20px,3.2vw,25px);line-height:1.15;letter-spacing:-.015em;color:var(--ul-card-ink);text-wrap:balance}
+.ul-cover-t .b{font-size:13px;color:var(--ul-accent);line-height:1.4}
+.ul-cover img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0;border-left:1px solid var(--ul-line)}
+.ul-prose :is(p,ul,ol,li){font-size:18px;line-height:1.6;color:var(--ul-ink-soft);margin:0}
+.ul-article .ul-prose>*+*,.ul-article .ul-part>*+*{margin-top:19px}
+.ul-prose h2{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,29px);line-height:1.18;letter-spacing:-.02em;color:var(--ul-ink);margin:0;text-wrap:balance}
+.ul-article .ul-part>h2{margin-top:52px}
+.ul-article .ul-part>h2+*{margin-top:14px}
+.ul-prose :is(ul,ol){padding-left:22px}
+.ul-prose li+li{margin-top:8px}
+.ul-prose li::marker{color:var(--ul-link)}
+.ul-prose strong{color:var(--ul-ink);font-weight:600}
+.ul-prose a{color:var(--ul-link);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.ul-prose a:hover{text-decoration-thickness:2.5px}
+.ul-tw{overflow-x:auto}
+.ul-table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.5}
+.ul-table :is(th,td){text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--ul-line)}
+.ul-table th{color:var(--ul-ink);font-weight:600;border-bottom-color:#3c5a49}
+.ul-table td{color:var(--ul-ink-soft)}
+.ul-table td:first-child{color:var(--ul-ink);font-weight:500}
+.ul-tool{border:1px solid var(--ul-line);border-left:3px solid var(--ul-accent);border-radius:12px;padding:18px 20px;display:grid;gap:12px;background:var(--ul-card)}
+.ul-tool label{display:grid;gap:6px;font-size:15px;font-weight:600;color:var(--ul-ink)}
+.ul-tool label.chk{display:flex;align-items:center;gap:10px;font-weight:500}
+.ul-tool input[type=number]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid #2c4a3a;border-radius:8px;background:#06110b;color:var(--ul-ink);max-width:320px;min-height:44px}
+.ul-tool input[type=checkbox]{width:20px;height:20px;accent-color:#1ce480}
+.ul-tool output{font-size:16px;line-height:1.55;color:var(--ul-ink-soft)}
+.ul-tool output b{display:block;font-family:Sora,Inter,sans-serif;font-size:26px;font-weight:700;color:var(--ul-accent);margin-bottom:4px}
+@media (max-width:560px){
+  .ul-cover{grid-template-columns:1fr}
+  .ul-cover img{border-left:0;border-top:1px solid var(--ul-line)}
+  .ul-tw{overflow:visible}.ul-table{min-width:0}
+  .ul-table :is(tbody,tr,td,th){display:block;width:100%;box-sizing:border-box}
+  .ul-table tr.h{display:none}
+  .ul-table tr{padding:12px 0;border-bottom:1px solid var(--ul-line)}
+  .ul-table td{border:0;padding:3px 0}
+  .ul-table td[data-l]::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.04em;color:var(--ul-card-soft);font-weight:500}
+  .ul-table td:first-child{font-size:17px;font-weight:600;padding-bottom:6px}
+}

@@ -8,6 +8,11 @@ BASE = 'https://israelseofreelancer.com'
 site = (ROOT / 'site-map.ts').read_text()
 pages = re.findall(r"\{ path: '([^']+)', label: '(?:[^'\\]|\\.)*', type: '(\w+)'(?:, claim: '\w+')?(?:, hub: '[^']+')?, updated: (D|'[\d-]+')", site)
 D = re.search(r"const D = '([\d-]+)'", site).group(1)
+# Reddit guides (content/redditGuides.ts) join site-map.ts by a spread, so read the live ones from their own file.
+import json
+_g = (ROOT / 'content' / 'redditGuides.ts').read_text(encoding='utf-8')
+_g = json.loads(_g[_g.index('REDDIT_GUIDES: RedditGuide[] = ') + len('REDDIT_GUIDES: RedditGuide[] = '):_g.index('];\nexport const LIVE_REDDIT_GUIDES') + 1])
+pages += [(g['path'], 'guide', f"'{g['release']}'") for g in _g if g['live']]
 groups = {
     'sitemap-services.xml': ('claim', 'leaf'),
     'sitemap-guides.xml': ('guide', 'hub'),

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { HeadSEO, updatePageSEO } from '../../utils/seo';
 import { HUBS, SITE_PAGES, SITE_URL } from '../../site-map';
+import { REDDIT_GUIDES } from '../../content/redditGuides';
 import { JsonLd, LeanHero, Photo, PhotoCards, Section } from './Blocks';
 
 // Picture for each guide card: the real screenshot that fits the topic first, else a site illustration.
@@ -32,7 +33,8 @@ const CARD_IMG: Record<string, keyof typeof IMG> = {
   '/google-business-profile-seo': 'morristown', '/saas-seo': 'saas', '/cybersecurity-seo': 'cyber', '/shopify-seo': 'chatgpt', '/google-merchant-center-seo': 'pipeline', '/programmatic-seo': 'funnel', '/youtube-seo': 'aiSearch', '/reddit-posting-service': 'r12', '/blog/claude-code-content-marketing-startups': 'office', '/blog/hebrew-seo-checkers-free-tools': 'hebrew',
 };
 
-export const imageFor = (path: string): Photo => IMG[CARD_IMG[path] || 'office'];
+const GUIDE_IMG: Record<string, Photo> = Object.fromEntries(REDDIT_GUIDES.map((g) => [g.path, { src: g.image.small, w: 600, h: 450, alt: g.image.alt }]));
+export const imageFor = (path: string): Photo => GUIDE_IMG[path] || IMG[CARD_IMG[path] || 'office'];
 
 interface HubText { h1: string; title: string; description: string; answer: string; photo: Photo; next?: string }
 const HUB_TEXT: Record<string, HubText> = {
@@ -76,7 +78,7 @@ export const HubPage: React.FC<{ path: string }> = ({ path }) => {
       <HeadSEO title={h.title} description={h.description} path={path} image={h.photo.src} />
       <LeanHero h1={h.h1} answer={h.answer} photo={h.photo} primary={{ label: `Read the ${children.length} guides`, href: '#guides' }} />
       <Section id="guides" h2={`${children.length} guides, one question each`}>
-        <PhotoCards items={children.map((c) => ({ path: c.path, title: c.label, text: c.summary || '', image: IMG[CARD_IMG[c.path] || 'office'], meta: c.type === 'term' ? 'Definition' : c.type === 'noindex' ? 'Archive' : 'Guide' }))} />
+        <PhotoCards items={children.map((c) => ({ path: c.path, title: c.label, text: c.summary || '', image: imageFor(c.path), meta: c.type === 'term' ? 'Definition' : c.type === 'noindex' ? 'Archive' : 'Guide' }))} />
       </Section>
       <Section h2="Other guides" tone="tint">
         <div className="siblings">

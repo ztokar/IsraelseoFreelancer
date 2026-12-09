@@ -2,7 +2,7 @@
 /* critique: one accent (banner green), photos carry the proof, question headings with one bold answer each */
 /* Applies only on pages that render .rb (the service pages). Tokens sit on body so the header picks them up too. */
 :root{--rb-ph:#7f9488;--rb-err:#ff9d8a;--rb-canvas:#06110b;--rb-surface:#0c1d14;--rb-ink:#f3f8f5;--rb-soft:#a9bdb2;--rb-line:#1d3a2a;--rb-accent:#1ce480;--rb-accent-ink:#06110b;--rb-display:'Sora',system-ui,sans-serif;--rb-body:'Inter',system-ui,sans-serif}
-body:has(:is(.rb,.rbskin)){background:var(--rb-canvas)}
+body:has(:is(.rb,.rbskin,.ulw)){background:var(--rb-canvas)}
 html,body{overflow-x:clip}
 .rb{background:var(--rb-canvas);color:var(--rb-ink);font-family:var(--rb-body);font-size:17px;line-height:1.65}
 .rb *{box-sizing:border-box}
@@ -134,15 +134,15 @@ html,body{overflow-x:clip}
 .rb .rbform [role=status]{color:var(--rb-accent)}
 .rb .rbform [role=alert]{color:var(--rb-err)}
 /* header and page end on the dark pages */
-body:has(:is(.rb,.rbskin)) .gpnav{background:var(--rb-canvas)!important;border-bottom:1px solid var(--rb-line)!important;box-shadow:none!important}
-body:has(:is(.rb,.rbskin)) .gpnav .logo,body:has(:is(.rb,.rbskin)) .gpnav .menu a,body:has(:is(.rb,.rbskin)) .gpnav .mobile a{color:var(--rb-ink)!important}
-body:has(:is(.rb,.rbskin)) .gpnav .menu a.active{background:var(--rb-surface)!important;color:var(--rb-accent)!important}
-body:has(:is(.rb,.rbskin)) .gpnav .pill{background:var(--rb-accent)!important;color:var(--rb-accent-ink)!important;box-shadow:none!important}
-body:has(:is(.rb,.rbskin)) .gpnav .burger span{background:var(--rb-ink)!important}
-body:has(:is(.rb,.rbskin)) .gpnav .mobile{background:var(--rb-canvas)!important}
-body:has(:is(.rb,.rbskin)) .page-end{background:var(--rb-canvas);border-top:1px solid var(--rb-line);color:var(--rb-soft)}
-body:has(:is(.rb,.rbskin)) .page-end p{color:var(--rb-soft)}
-body:has(:is(.rb,.rbskin)) .page-end a{color:var(--rb-accent)}
+body:has(:is(.rb,.rbskin,.ulw)) .gpnav{background:var(--rb-canvas)!important;border-bottom:1px solid var(--rb-line)!important;box-shadow:none!important}
+body:has(:is(.rb,.rbskin,.ulw)) .gpnav .logo,body:has(:is(.rb,.rbskin,.ulw)) .gpnav .menu a,body:has(:is(.rb,.rbskin,.ulw)) .gpnav .mobile a{color:var(--rb-ink)!important}
+body:has(:is(.rb,.rbskin,.ulw)) .gpnav .menu a.active{background:var(--rb-surface)!important;color:var(--rb-accent)!important}
+body:has(:is(.rb,.rbskin,.ulw)) .gpnav .pill{background:var(--rb-accent)!important;color:var(--rb-accent-ink)!important;box-shadow:none!important}
+body:has(:is(.rb,.rbskin,.ulw)) .gpnav .burger span{background:var(--rb-ink)!important}
+body:has(:is(.rb,.rbskin,.ulw)) .gpnav .mobile{background:var(--rb-canvas)!important}
+body:has(:is(.rb,.rbskin,.ulw)) .page-end{background:var(--rb-canvas);border-top:1px solid var(--rb-line);color:var(--rb-soft)}
+body:has(:is(.rb,.rbskin,.ulw)) .page-end p{color:var(--rb-soft)}
+body:has(:is(.rb,.rbskin,.ulw)) .page-end a{color:var(--rb-accent)}
 /* Pictures made for a page (2026-12-09, Reddit pages): the main picture under the facts strip, and a section picture
    full width under its section so the words in it stay readable. Same edge and radius as the facts strip. */
 .rb .heropic{margin:clamp(28px,4vw,44px) auto 0;max-width:1100px;border:1px solid var(--rb-line);border-radius:20px;overflow:hidden;background:var(--rb-surface)}
@@ -165,7 +165,7 @@ body:has(:is(.rb,.rbskin)) .page-end a{color:var(--rb-accent)}
 .rb .tbl td{margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){.rb .btn,.rb .sib{transition:none}}
-body:has(:is(.rb,.rbskin)) .gpnav .burger{background:transparent!important;border-color:var(--rb-line)!important}
+body:has(:is(.rb,.rbskin,.ulw)) .gpnav .burger{background:transparent!important;border-color:var(--rb-line)!important}
 /* motion he picked 2026-11-18: result cards rise in, catch the light and lean to the mouse; the scroll ball draws a winding route */
 /* ScrollOrb builds the route in script: a fixed strip on the right edge, the ball follows the page scroll and each section is a stop */
 .rb .orb{position:fixed;z-index:30;right:clamp(2px,1.4vw,22px);top:84px;pointer-events:none;opacity:0;transition:opacity .3s}

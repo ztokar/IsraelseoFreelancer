@@ -604,6 +604,7 @@ const redditAeo = leaf({
       `[Promptwatch counted](${PROMPTWATCH}) Reddit at 3.83% of ChatGPT’s citations from July 18 to August 7, 2026, and 0.52% from August 14 to 17. It calls the drop provisional.`,
       'In the same window, Reddit’s share of Google AI Overview citations moved from 2.37% to 2.10%.',
       'Nobody has confirmed why. Each number is one tracker’s sample, not all of AI search.',
+      'Six checks to see if Reddit matters for your brand in ChatGPT are in my guide, [does ChatGPT use Reddit](/does-chatgpt-use-reddit).',
       `[Google’s guide to AI features](${GOOGLE_AI_GUIDE}) says “seeking inauthentic ‘mentions’ across the web isn’t as helpful as it might seem.” So I treat Reddit as one source among several, next to your own pages and the sites that review you.`,
     ] },
     { kind: 'text', id: 'us-launch', h2: 'Reddit in a US launch plan', answer: 'For CMOs and founders who want their product named when US buyers ask AI.', lines: [
@@ -622,7 +623,7 @@ const redditAeo = leaf({
       { q: 'Does posting on Reddit get a brand cited in AI answers?', a: 'Nobody can promise it. AI tools cite threads that already rank and answer the question well, and ChatGPT cites Reddit far less than it did.' },
       { q: 'Is Reddit AEO the same as Reddit SEO?', a: 'They overlap. [Reddit SEO](/reddit-seo) is about threads ranking in Google. Reddit AEO is about the threads AI answers quote.' },
       { q: 'How do I choose a Reddit AEO agency?', a: 'Ask for dated proof. One commenter in an [r/SaaS thread on AEO agencies](https://www.reddit.com/r/SaaS/comments/1scwc2o/) said: “Have them show you a set of tracked prompts where a client went from not named to named, with dates.”' },
-      { q: 'Is Reddit AEO safe for my brand’s account?', a: 'Following Reddit’s rules is what keeps an account safe. I work inside them: no fake accounts, no bought upvotes, no planted stories. The day-to-day account work is in my [Reddit marketing services](/reddit-marketing-services), and single posts in the [Reddit posting service](/reddit-posting-service).' },
+      { q: 'Is Reddit AEO safe for my brand’s account?', a: 'Following Reddit’s rules is what keeps an account safe. I work inside them: no fake accounts, no bought upvotes, no planted stories. The day-to-day account work is in my [Reddit marketing services](/reddit-marketing-services).' },
     ] },
   ],
 });
@@ -666,6 +667,7 @@ const redditAds = leaf({
     { kind: 'text', id: 'cost', h2: 'What Reddit paid ads cost', answer: 'Two costs: your ad spend, paid to Reddit, and my fee.', pic: REDDIT_PICS.checks, lines: [
       'Reddit doesn’t print a minimum daily budget on its current pages. You set a daily or a lifetime budget.',
       `For sales campaigns, [Reddit’s own budget advice](https://www.business.reddit.com/smb/reddit-ads-cost-budgeting-tips) is “at least $100/day for Purchase events.”`,
+      'What three advertisers really paid per click, with a budget tool, is in my guide to [Reddit ads cost](/reddit-ads-cost).',
       'Bidding is lowest cost by default, with target cost and manual bids as options.',
       'My fee is priced after I see your goals.',
     ] },

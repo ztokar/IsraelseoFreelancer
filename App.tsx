@@ -29,6 +29,8 @@ import { ClaimPage } from './components/lean/ClaimPage';
 import { CLAIM_PAGES } from './content/claims';
 import { LEAF_PAGES } from './content/leaves';
 import { HubPage } from './components/lean/HubPage';
+import { ArticlePage } from './components/lean/ArticlePage';
+import { LIVE_REDDIT_GUIDES } from './content/redditGuides';
 import { RedditSeoPage } from './components/lean/RedditSeoPage';
 import { REDIRECTS } from './content/folds';
 
@@ -72,6 +74,7 @@ export const routes: RouteRecord[] = [
       ...Object.values(CLAIM_PAGES).map((c) => ({ path: `preview/version-c${c.path}`, element: <ClaimPage content={c} version="C" /> })),
       { path: 'reviews-results', element: <ReviewsResultsPage /> },
       ...LEAF_PAGES.map((c) => ({ path: c.path.slice(1), element: <ClaimPage content={c} leaf /> })),
+      ...LIVE_REDDIT_GUIDES.map((g) => ({ path: g.path.slice(1), element: <ArticlePage guide={g} parent={{ path: '/reddit-guides', label: 'Reddit guides' }} /> })),
 
       // First-batch service spokes
       ...SERVICE_SPOKES.filter((s) => !['reddit-marketing-services', 'reddit-seo'].includes(s.slug) && !FOLDED.has(s.slug) && !LEAN.has(s.slug)).map((spoke) => ({

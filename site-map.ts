@@ -1,3 +1,4 @@
+import { LIVE_REDDIT_GUIDES } from './content/redditGuides';
 // One registry for every public page: its type, its claim, its hub and its label.
 // Layout (breadcrumbs, author lines, closing lines), the hubs, the footer and the sitemaps all read from here,
 // so a page is placed once and every link rule follows from that.
@@ -123,6 +124,8 @@ export const SITE_PAGES: SitePage[] = [
     summary: 'Reddit can bring B2B SaaS leads if you help before you sell. Founders and operators ask real buying questions in subreddits every day, and useful answers that fit the thread can send warm, high-intent visitors to your site. Where those leads come from.' },
   { path: '/reddit-vs-linkedin-b2b-leads', label: 'Reddit vs LinkedIn for B2B leads', type: 'guide', claim: 'reddit', hub: '/reddit-guides', updated: '2026-06-11',
     summary: 'LinkedIn reaches named decision-makers; Reddit reaches buyers already researching a solution. Most B2B brands need both, and Reddit often brings lower-cost, higher-intent leads because people there are mid-problem, not mid-scroll. How to choose between them for your goal, and how the two can work together in one plan.' },
+  // Reddit guides written 2026-12-09 (content/redditGuides.ts), released by week
+  ...LIVE_REDDIT_GUIDES.map((g): SitePage => ({ path: g.path, label: g.label, type: 'guide', claim: 'reddit', hub: '/reddit-guides', updated: g.release, summary: g.description })),
   { path: '/resources/dataisbeautiful-claude-skill', label: 'Data is Beautiful Claude skill', type: 'guide', claim: 'reddit', hub: '/reddit-guides', updated: '2026-05-25',
     summary: 'A free Claude skill Zechariah Tokar built to plan better Reddit data visualizations. It pushes Claude to find the human angle, pick a simple chart format, write source notes and check the final package before you post to r/dataisbeautiful. What it does, how to install it, and how to use it.' },
 
