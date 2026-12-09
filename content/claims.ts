@@ -68,7 +68,7 @@ export const SYSTEM: Block = { kind: 'about', id: 'how-it-works', h2: 'How does 
 /* ------------------------------------------------------------------ AI SEO services */
 const ai: Block[] = [
   { kind: 'results', id: 'results', h2: 'Does AI SEO work? Here are my clients.', items: [RES.yonatan, RES.zstander, RES.brett, RES.sean, RES.behfar] },
-  { kind: 'text', id: 'included', h2: 'What do AI SEO services include?', answer: 'Everything it takes to get you named. Pages, links, Reddit, your Google profile and a monthly check of what AI says about you.', list: [
+  { kind: 'text', id: 'included', h2: 'What do AI SEO services include?', answer: 'Everything it takes to get you named. Pages, links, Reddit, your Google profile and a monthly check of what AI says about you. For Reddit on its own, see my [Reddit marketing services](/reddit-marketing-services).', list: [
     'A map of the searches your buyers type, with a page matched to each one',
     'New pages built to win those searches and get cited in AI answers',
     'Fixes to your existing pages: titles, internal links, speed, technical SEO',
