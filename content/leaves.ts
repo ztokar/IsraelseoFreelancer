@@ -1,5 +1,6 @@
 import type { Block, ClaimContent } from '../components/lean/ClaimPage';
-import { RES, SHARE, SYSTEM, one } from './claims';
+import type { Photo } from '../components/lean/Blocks';
+import { RES, SHARE, SYSTEM, one, REDDIT_PICS } from './claims';
 
 // Same copy rule as claims.ts: first person, his LinkedIn voice, very short.
 const STRIPE_SYSTEM = 'https://buy.stripe.com/00wbIU4rjfPh3cD3nV6c00U';
@@ -399,9 +400,10 @@ const wordpressSeo: ClaimContent = {
 
 const leaf = (p: {
   claim: ClaimContent['claim']; path: string; title: string; description: string; h1: string; serviceType: string;
-  glance: [string, string][]; answer: string; formTitle: string; formBody?: string; blocks: Block[];
+  glance: [string, string][]; answer: string; formTitle: string; formBody?: string; blocks: Block[]; hero?: Photo;
 }): ClaimContent => ({
-  claim: p.claim, path: p.path, title: p.title, description: p.description, h1: p.h1, photo: SHARE, glance: p.glance,
+  // A page with its own main picture shares that picture too (his rule for the Reddit pages, 2026-12-09: no photos of him).
+  claim: p.claim, path: p.path, title: p.title, description: p.description, h1: p.h1, photo: p.hero || SHARE, hero: p.hero, glance: p.glance,
   serviceType: p.serviceType, formSubject: `New Inquiry: ${p.serviceType}`, formService: p.serviceType,
   formTitle: p.formTitle, formBody: p.formBody || 'You get a reply with the practical next step.', pick: 'A',
   versions: one({ answer: p.answer, blocks: p.blocks }),
@@ -561,6 +563,127 @@ const redditPosting = leaf({
   ],
 });
 
+/* ------------------------------------------------------------------ Reddit AEO (new 2026-12-09, top10 plan built by hand: page one is guides)
+   Sources: cloud research 2026-12-israel-seo-reddit/s-aeo. Every share figure names the tracker, the window and its caveat. */
+const GOOGLE_DEAL = 'https://blog.google/inside-google/company-announcements/expanded-reddit-partnership/';
+const OAI_DEAL = 'https://www.redditinc.com/news/reddit-and-oai-partner';
+const PROMPTWATCH = 'https://promptwatch.com/data/reddit-citations-are-dropping-in-chatgpt';
+const GOOGLE_AI_GUIDE = 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide';
+const OPENAI_SEARCH = 'https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt';
+const redditAeo = leaf({
+  claim: 'reddit', path: '/reddit-aeo', h1: 'Reddit AEO', serviceType: 'Reddit AEO',
+  title: 'Reddit AEO | Show Up in ChatGPT and AI Overviews',
+  description: 'Reddit AEO: I find the Reddit threads ChatGPT and Google’s AI answers quote for your category, and get your brand into them honestly. No fake accounts.',
+  hero: REDDIT_PICS.aeo,
+  glance: [['Covers', 'ChatGPT, Perplexity, Google AI Overviews'], ['I do', 'Find the cited threads, take part honestly, track it'], ['Never', 'Fake accounts, bought upvotes, planted stories'], ['Price', 'Priced after I look at your brand']],
+  answer: 'I’m Zechariah Tokar, and I help brands get named in the Reddit threads that ChatGPT, Perplexity and Google’s AI answers quote.',
+  formTitle: 'Send me your brand and the question you want AI answers to name you for.',
+  formBody: 'You get a reply with where your brand stands in AI answers today.',
+  blocks: [
+    { kind: 'text', id: 'why-reddit', h2: 'Why Reddit shows up in AI search', answer: 'Google and OpenAI both made deals for Reddit’s data.', pic: REDDIT_PICS.deals, lines: [
+      `On February 22, 2024, [Google said](${GOOGLE_DEAL}) it “now has access to Reddit’s Data API.”`,
+      `On May 16, 2024, [Reddit and OpenAI announced a partnership](${OAI_DEAL}) to bring Reddit content to ChatGPT.`,
+      'Reddit also has its own AI search inside Reddit, called Reddit Answers. It reads only Reddit.',
+    ] },
+    { kind: 'text', id: 'included', h2: 'What I do for Reddit AEO', answer: 'I start with the questions your buyers ask AI. Then I work on the threads behind the answers.', list: [
+      'A list of the questions your buyers ask ChatGPT, Perplexity and Google’s AI, checked each month',
+      'The Reddit threads those answers cite, opened and read one by one',
+      'Helpful posts and comments in those subreddits, each one checked by me before it goes up',
+      'Fixes to your own pages, so AI answers can quote you directly',
+      'A dated log of when and where your brand gets named',
+    ], after: 'Your own site matters as much as Reddit. That side is in my [AI SEO services](/ai-seo-services).' },
+    { kind: 'steps', id: 'how-it-works', h2: 'How Reddit AEO works, step by step', answer: 'Slow on purpose. A banned account helps nobody.', steps: [
+      { h: 'Pick the questions', p: 'The buyer questions where you should be named, asked in each AI tool.' },
+      { h: 'Open the sources', p: 'The Reddit threads and pages each answer cites.' },
+      { h: 'Read the subreddit', p: 'Its rules, what moderators remove, and what members already trust.' },
+      { h: 'Answer where people asked', p: 'A helpful reply, with your brand only where it fits the question.' },
+      { h: 'Fix the page people click', p: 'So a visit from the thread or the answer turns into a lead.' },
+      { h: 'Check again each month', p: 'The same questions in the same tools, with dates.' },
+    ] },
+    { kind: 'text', id: 'still-works', h2: 'Does AI SEO on Reddit still work?', answer: 'Less than it did in ChatGPT. Google’s AI changed far less.', pic: REDDIT_PICS.drop, lines: [
+      `[Promptwatch counted](${PROMPTWATCH}) Reddit at 3.83% of ChatGPT’s citations from July 18 to August 7, 2026, and 0.52% from August 14 to 17. It calls the drop provisional.`,
+      'In the same window, Reddit’s share of Google AI Overview citations moved from 2.37% to 2.10%.',
+      'Nobody has confirmed why. Each number is one tracker’s sample, not all of AI search.',
+      `[Google’s guide to AI features](${GOOGLE_AI_GUIDE}) says “seeking inauthentic ‘mentions’ across the web isn’t as helpful as it might seem.” So I treat Reddit as one source among several, next to your own pages and the sites that review you.`,
+    ] },
+    { kind: 'text', id: 'us-launch', h2: 'Reddit in a US launch plan', answer: 'For CMOs and founders who want their product named when US buyers ask AI.', lines: [
+      'Google’s AI Overviews still cite Reddit at about the same rate as before. So the right threads belong in a launch plan, next to your own pages.',
+      'I work with SaaS and B2B tech teams, including Israeli companies selling into the US. I write in native US English.',
+      'For paid reach while the threads build, see my [Reddit ads agency](/reddit-ads-agency) work.',
+      'Not a fit: anyone who wants guaranteed placement, fake reviews or a ring of aged accounts.',
+    ] },
+    { kind: 'text', id: 'measure', h2: 'How I measure Reddit AEO', answer: 'Fixed questions, the same tools, a dated log.', lines: [
+      'I ask the same buyer questions in ChatGPT, Perplexity and Google each month, and open every cited source.',
+      'Search Console shows how your pages do in Google’s AI Overviews and AI Mode.',
+      `OpenAI’s own help page says its [“search results and citations can be incomplete, outdated, or incorrect.”](${OPENAI_SEARCH}) So I report what I saw and when, not a score.`,
+      'No guarantees. Nobody controls what an AI answer says.',
+    ] },
+    { kind: 'faq', id: 'faq', h2: 'Reddit AEO questions buyers ask', items: [
+      { q: 'Does posting on Reddit get a brand cited in AI answers?', a: 'Nobody can promise it. AI tools cite threads that already rank and answer the question well, and ChatGPT cites Reddit far less than it did.' },
+      { q: 'Is Reddit AEO the same as Reddit SEO?', a: 'They overlap. [Reddit SEO](/reddit-seo) is about threads ranking in Google. Reddit AEO is about the threads AI answers quote.' },
+      { q: 'How do I choose a Reddit AEO agency?', a: 'Ask for dated proof. One commenter in an [r/SaaS thread on AEO agencies](https://www.reddit.com/r/SaaS/comments/1scwc2o/) said: “Have them show you a set of tracked prompts where a client went from not named to named, with dates.”' },
+      { q: 'Is Reddit AEO safe for my brand’s account?', a: 'Following Reddit’s rules is what keeps an account safe. I work inside them: no fake accounts, no bought upvotes, no planted stories. The day-to-day account work is in my [Reddit marketing services](/reddit-marketing-services), and single posts in the [Reddit posting service](/reddit-posting-service).' },
+    ] },
+  ],
+});
+
+/* ------------------------------------------------------------------ Reddit ads agency (new 2026-12-09, top10 plan + related searches:
+   reddit ads expert, reddit ppc, reddit paid ads, reddit advertising agency). Sources: cloud research 2026-12-israel-seo-reddit/s-ads.
+   He sets up and runs Reddit ad campaigns (his answer 2026-12-09). No Reddit ads result on file: the honest line, as on ChatGPT ads. */
+const RADS = 'https://business.reddithelp.com/s/article';
+const redditAds = leaf({
+  claim: 'reddit', path: '/reddit-ads-agency', h1: 'Reddit ads agency', serviceType: 'Reddit ads management',
+  title: 'Reddit Ads Agency | Campaigns for B2B and SaaS',
+  description: 'Reddit ads agency work for B2B and SaaS: campaign setup, community and keyword targeting, ads written for each subreddit, Reddit Pixel tracking, plain reports.',
+  hero: REDDIT_PICS.ads,
+  glance: [['I run', 'Setup, targeting, ads, tracking, reports'], ['Best for', 'B2B and SaaS teams selling to US buyers'], ['Tracking', 'Leads counted, tested before launch'], ['Price', 'Priced after I see your goals']],
+  answer: 'I’m Zechariah Tokar, and I set up and run Reddit ad campaigns for B2B and SaaS brands selling to US buyers.',
+  formTitle: 'Send me your product and who you want to reach on Reddit.',
+  formBody: 'You get a reply with the subreddits and targeting I’d test first.',
+  blocks: [
+    { kind: 'text', id: 'ignored', h2: 'Why most Reddit ads get ignored', answer: 'They look like ads made for somewhere else.', lines: [
+      'In one [r/digital_marketing thread](https://www.reddit.com/r/digital_marketing/comments/1snae74/) about Reddit ads agencies, a marketer said their agency “kept pushing polished creative that tanked every time.”',
+      'Another said their agency was “trying to apply the same strategies that work on facebook and it just didn’t translate.”',
+      'In my view, a Reddit ad should read like a good post in that subreddit: the problem first, the product second.',
+    ] },
+    { kind: 'text', id: 'included', h2: 'What I do as your Reddit ads expert', answer: 'The whole campaign, from setup to the report.', list: [
+      'Campaign setup in Reddit Ads Manager',
+      'Targeting by community, keyword and interest, plus audiences from your own customers and site',
+      'Ads written for each subreddit, in the formats Reddit offers: free-form, image, video, carousel and conversation placements',
+      'The Reddit Pixel and the Conversions API, tested before any money is spent',
+      'A landing page that answers the same question as the ad',
+      'Weekly changes and a plain monthly report: leads and cost per lead, not only clicks',
+    ], after: 'I work with CMOs and founders of B2B and SaaS companies, Israeli tech teams included. Ads don’t get your brand quoted in AI answers; that work is [Reddit AEO](/reddit-aeo).' },
+    { kind: 'results', id: 'results', h2: 'Reddit ads results so far', answer: 'No Reddit ads result is published here yet.', items: [RES.reddit405, RES.reddit12],
+      after: 'These two posts are organic. They show what subreddits respond to, which is where every ad I write starts.' },
+    { kind: 'steps', id: 'how-it-works', h2: 'How a Reddit PPC campaign runs', answer: 'Tracking first. Money second.', pic: REDDIT_PICS.ppc, steps: [
+      { h: 'Set up and test tracking', p: 'The account, the Reddit Pixel and the Conversions API, checked before anything goes live.' },
+      { h: 'Submit the ads early', p: `Reddit reviews every ad and [recommends](${RADS}/About-Reddits-ad-review-process) submitting “at least 48 hours before your planned start date.”` },
+      { h: 'Launch small', p: 'A few ads and a capped daily budget. Reddit says an ad group “may overspend its budget by up to 20%,” so I plan for it.' },
+      { h: 'Judge, then cut and raise', p: 'Reddit’s own advice is to run a campaign for 7 to 14 days before judging it. Then I drop what brings no leads and fund what does.' },
+      { h: 'Report', p: 'Clicks, leads and cost per lead, in plain English.' },
+    ] },
+    { kind: 'text', id: 'cost', h2: 'What Reddit paid ads cost', answer: 'Two costs: your ad spend, paid to Reddit, and my fee.', pic: REDDIT_PICS.checks, lines: [
+      'Reddit doesn’t print a minimum daily budget on its current pages. You set a daily or a lifetime budget.',
+      `For sales campaigns, [Reddit’s own budget advice](https://www.business.reddit.com/smb/reddit-ads-cost-budgeting-tips) is “at least $100/day for Purchase events.”`,
+      'Bidding is lowest cost by default, with target cost and manual bids as options.',
+      'My fee is priced after I see your goals.',
+    ] },
+    { kind: 'text', id: 'choose', h2: 'How to choose a Reddit advertising agency', answer: 'Ask for cost per lead from a real account, with the spend attached.', list: [
+      '**Cost per lead** from an account they ran, with the spend and the lead count',
+      '**How they test tracking**: the Reddit Pixel and the Conversions API',
+      '**Who writes the ads**, and whether each one is written for its subreddit or copied from other platforms',
+      '**Who answers the comments** under the ads',
+    ], after: `About the partner badge: Reddit calls its [Agency Partners](https://www.business.reddit.com/solutions/agency-partners-overview) “certified Reddit Ads experts.” The certification itself is free and open to anyone. The badge also needs a team of certified staff and a spend level Reddit doesn’t publish.` },
+    { kind: 'faq', id: 'faq', h2: 'Reddit ads agency questions', items: [
+      { q: 'Is Reddit advertising worth it for B2B?', a: 'It can be, when your buyers talk in specific subreddits. Reddit cites a 2024 Comscore study: “66% of U.S. Reddit users are not on LinkedIn.”' },
+      { q: 'Do I need the Reddit Pixel?', a: 'Yes, if you want to count leads and sales. Reddit also offers the Conversions API, a “server-to-server” connection, and both can run together.' },
+      { q: 'Should I run Reddit ads myself or hire a Reddit ads expert?', a: 'If you have time to test and read the numbers every week, run it yourself. Reddit even offers a free call with a Reddit Ads expert. Hire help when you want it set up right the first time and reported in leads.' },
+      { q: 'Organic posts or Reddit ads first?', a: 'In my view, most B2B brands need both. The organic side is in my [Reddit marketing services](/reddit-marketing-services), and single posts in the [Reddit posting service](/reddit-posting-service).' },
+    ] },
+  ],
+});
+
 const youtube = leaf({
   claim: 'seo', path: '/youtube-seo', h1: 'YouTube SEO', serviceType: 'YouTube SEO',
   title: 'YouTube SEO Consultant | Make Your Videos Findable',
@@ -674,5 +797,5 @@ const writing = leaf({
 });
 
 export const LEAF_PAGES: ClaimContent[] = [audit, geo, tracking, ads, las, b2b, chatgptSeo, ecommerceSeo, wordpressSeo,
-  saas, cyber, shopify, gmc, gbp, redditPosting, youtube, programmatic, technical, writing];
+  saas, cyber, shopify, gmc, gbp, redditPosting, redditAds, redditAeo, youtube, programmatic, technical, writing];
 export type { Block };

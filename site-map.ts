@@ -41,7 +41,7 @@ export const SITE_PAGES: SitePage[] = [
 
   // claims
   { path: '/ai-seo-services', label: 'AI SEO services', type: 'claim', claim: 'ai', updated: D },
-  { path: '/reddit-marketing-services', label: 'Reddit marketing services', type: 'claim', claim: 'reddit', updated: D },
+  { path: '/reddit-marketing-services', label: 'Reddit marketing services', type: 'claim', claim: 'reddit', updated: '2026-12-09' },
   { path: '/local-seo-services', label: 'Local SEO services', type: 'claim', claim: 'local', updated: D },
   { path: '/seo-services-israel', label: 'SEO freelancer services', type: 'claim', claim: 'seo', updated: D },
 
@@ -54,6 +54,8 @@ export const SITE_PAGES: SitePage[] = [
   { path: '/chatgpt-seo-services', label: 'ChatGPT SEO services', type: 'leaf', claim: 'ai', updated: '2026-11-12' },
   // leaves: Reddit
   { path: '/reddit-posting-service', label: 'Reddit posting service', type: 'leaf', claim: 'reddit', updated: D },
+  { path: '/reddit-ads-agency', label: 'Reddit ads agency', type: 'leaf', claim: 'reddit', updated: '2026-12-09' },
+  { path: '/reddit-aeo', label: 'Reddit AEO', type: 'leaf', claim: 'reddit', updated: '2026-12-09' },
   // leaves: local
   { path: '/find-my-target', label: 'Target Finder', type: 'leaf', claim: 'local', updated: D },
   { path: '/local-demand-capture-blueprint', label: 'Local Demand Capture Blueprint', type: 'leaf', claim: 'local', updated: D },

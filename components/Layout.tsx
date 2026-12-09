@@ -31,7 +31,8 @@ const FOOTER = [
   ] },
   { heading: 'Reddit', links: [
     { label: 'Reddit marketing', path: '/reddit-marketing-services' },
-    { label: 'How it works', path: '/reddit-marketing-services#how-it-works' },
+    { label: 'Reddit ads agency', path: '/reddit-ads-agency' },
+    { label: 'Reddit AEO', path: '/reddit-aeo' },
     { label: 'Posting service', path: '/reddit-posting-service' },
     { label: 'Reddit SEO', path: '/reddit-seo' },
   ] },

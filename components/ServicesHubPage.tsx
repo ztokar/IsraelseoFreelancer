@@ -43,6 +43,8 @@ const serviceGroups = [
     body: 'Use these when the threads people trust already rank ahead of your own pages.',
     links: [
       { label: 'Reddit marketing', path: '/reddit-marketing-services' },
+      { label: 'Reddit ads agency', path: '/reddit-ads-agency' },
+      { label: 'Reddit AEO', path: '/reddit-aeo' },
       { label: 'Reddit SEO', path: '/reddit-seo' },
       { label: 'Reddit posting service', path: '/reddit-posting-service' },
       { label: 'Reddit marketing expert', path: '/reddit-marketing-services#risk-review' },

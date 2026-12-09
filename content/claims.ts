@@ -99,36 +99,61 @@ const ai: Block[] = [
 ];
 
 /* ------------------------------------------------------------------ Reddit marketing services */
+// Refreshed 2026-12-09 with the top10 heading plan (reddit marketing services + agency + reddit agency, plus "Reddit management"
+// on his ask). Sources: cloud research 2026-12-israel-seo-reddit/s-org (Reddit rules, Reddit x SurveyMonkey study, FTC rule).
+// Pictures are made for the page (his rule: no photos of him on the Reddit pages).
+const RP = (f: string, alt: string) => ({ src: `/images/reddit/${f}-1600.webp`, alt, w: 1600, h: 900 });
+export const REDDIT_PICS = {
+  post405: RP('reddit-marketing-services-405k-view-post', 'Reddit marketing services result: one organic Reddit post with 405,000 views, 518 upvotes and 217 comments'),
+  path: RP('reddit-marketing-agency-thread-to-buyer-path', 'How a Reddit marketing agency gets a brand into the threads that rank in Google and feed AI answers'),
+  vs: RP('organic-reddit-marketing-vs-reddit-ads', 'Organic Reddit marketing compared with Reddit ads: speed, what happens when spending stops, how people read it, and Google and AI answers'),
+  trust: RP('reddit-marketing-b2b-buyers-trust-peers', 'Who US business buyers trust most when they research: peer insights 73%, vendor websites 55%, AI chatbots 39%, from a 2026 Reddit and SurveyMonkey survey'),
+  aeo: RP('reddit-aeo-thread-to-ai-answer', 'Reddit AEO: how a helpful Reddit answer reaches ChatGPT, Perplexity and Google AI Overviews'),
+  deals: RP('reddit-ai-search-data-deals-timeline', 'Reddit in AI search: Google’s Data API access on February 22, 2024, the OpenAI partnership on May 16, 2024, and the ChatGPT citation drop on August 14, 2026'),
+  drop: RP('ai-seo-reddit-citation-change-2026', 'AI SEO on Reddit: Reddit’s share of ChatGPT citations fell from 3.83% to 0.52% in August 2026, while Google AI Overviews moved from 2.37% to 2.10%, per Promptwatch'),
+  ads: RP('reddit-ads-agency-b2b-saas-campaigns', 'Reddit ads agency work for B2B and SaaS campaigns: targeting by community and keyword, ads written like posts, the Reddit Pixel and a plain report'),
+  ppc: RP('reddit-ppc-campaign-steps', 'How a Reddit PPC campaign runs: set up the account and the Reddit Pixel, launch small, cut and raise, report'),
+  checks: RP('reddit-paid-ads-checks-before-spend', 'Reddit paid ads: five checks before you spend, from tracking with the Reddit Pixel to judging results after 7 to 14 days'),
+};
+const SURVEY = 'https://www.surveymonkey.com/newsroom/surveymonkey-and-reddit-the-hidden-b2b-journey-2026/';
 const reddit: Block[] = [
-  { kind: 'results', id: 'results', h2: 'Does Reddit marketing work? Here are real posts.', items: [RES.reddit405, RES.reddit12] },
-  { kind: 'text', id: 'included', h2: 'What do Reddit marketing services include?', answer: 'Research first. Then only the posts that fit your brand and the subreddit.', list: [
-    'Subreddit and thread research: where your buyers compare options and what they distrust',
-    'Organic posts and comments that read like a member wrote them, not an ad',
-    'A risk check before anything goes public: subreddit rules, karma and account age, moderator habits',
-    'Reddit Ads advice when paid reach is the cleaner test',
-    'Landing page fixes so the click turns into a lead',
-    'A monthly review: replies, visits, branded searches and leads',
-  ], after: 'Want posts written and checked one at a time? Start with the [Reddit posting service](/reddit-posting-service).' },
-  { kind: 'steps', id: 'how-it-works', h2: 'How does it work?', answer: 'Slow on purpose. A removed account is worth nothing.', steps: [
-    { h: 'Read the subreddit', p: 'The words people use, what comes up, and what moderators remove.' },
-    { h: 'Earn trust first', p: 'Helpful comments, so people see a real person and not a new account with a link.' },
-    { h: 'Answer real requests', p: 'A recommendation only where someone asked for one, with honest trade-offs.' },
-    { h: 'Fix the landing page', p: 'The page people click to answers the same worry the thread raised.' },
+  { kind: 'results', id: 'results', h2: 'Why Reddit marketing works, from my own posts', answer: 'Business buyers trust other buyers more than any vendor. Reddit is where they compare notes.', items: [RES.reddit405, RES.reddit12],
+    after: `In a [2026 survey Reddit ran with SurveyMonkey](${SURVEY}), 73% of US business decision-makers trusted peer insights most, above vendor websites at 55%.` },
+  { kind: 'text', id: 'included', h2: 'My Reddit marketing and management services', answer: 'Research first. Then only the posts and comments that fit the subreddit.', pic: REDDIT_PICS.path, list: [
+    'Subreddit and thread research: where your buyers compare options, and what they distrust',
+    'Reddit management day to day: posts, comments and replies for your brand, each one checked by me before it goes up',
+    'A risk check before anything goes public: subreddit rules, account history, moderator habits',
+    'Your free Reddit Pro business profile, set up and kept current',
+    'The threads that mention your brand, watched, with a note on what people say',
+    'Checks of what ChatGPT and Google’s AI say about your brand, and which threads they lean on',
+    'Landing page fixes, so a click from a thread turns into a lead',
+    'A monthly report: replies, visits, branded searches and leads',
+  ], after: 'Reddit’s own guide for businesses says to “establish a company account to maintain a professional presence.” Sometimes I’ll tell you to stay quiet in a subreddit and fix your website first. Want single posts written one at a time? See the [Reddit posting service](/reddit-posting-service).' },
+  { kind: 'text', id: 'organic-vs-ads', h2: 'Organic Reddit marketing vs Reddit ads', answer: 'Ads buy reach fast. Organic threads earn trust slowly and keep working.', pic: REDDIT_PICS.vs, lines: [
+    'Reddit’s own spam rules point businesses that mostly post their own links to its ad platform.',
+    'An organic thread can rank in Google and get quoted in AI answers long after it goes quiet. An ad stops when the budget does.',
+    'I run both. When paid reach is the cleaner test, see my [Reddit ads agency](/reddit-ads-agency) work.',
   ] },
-  { kind: 'text', id: 'no-bans', h2: 'How do you avoid Reddit bans?', answer: 'No fake accounts. No bought upvotes. No link drops.', lines: [
-    'Karma and account age help. Neither one saves a weak post.',
-    'Sometimes I’ll tell you to stay quiet in a subreddit and fix your website first.',
-  ] },
-  { kind: 'text', id: 'fit', h2: 'Who is Reddit marketing for?', answer: 'Brands whose buyers already ask Reddit which option to choose.', lines: [
-    'SaaS, ecommerce and service businesses with something useful to add.',
+  { kind: 'table', id: 'choose', h2: 'How to choose a Reddit marketing agency', answer: 'Buyers on Reddit ask each other these questions before they hire. Ask them too.', head: ['Ask them', 'Reddit’s rule', 'My answer'], rows: [
+    ['Whose accounts post?', 'Using more than one account to get around a ban is ban evasion', 'No fake or bought accounts'],
+    ['Do you buy upvotes?', 'Reddit counts “voting services” as vote manipulation', 'Never'],
+    ['Will AI write the posts?', 'Reddit bars AI content that “presents itself as human-generated”', 'I check every post and comment before it goes up'],
+    ['Can you show your own Reddit?', 'Not a rule. Ask anyway', 'Yes: my own post and a client post are at the top of this page'],
+  ], after: 'Buying fake engagement is also against US law. The FTC’s 2024 rule bans buying “fake indicators of social media influence.”' },
+  { kind: 'text', id: 'us-launch', h2: 'Reddit marketing for a US launch', answer: 'For CMOs and founders taking a product to US buyers.', pic: REDDIT_PICS.trust, lines: [
+    `Business buyers research on their own first. In the same [Reddit and SurveyMonkey survey](${SURVEY}), 83% of decision-makers “self-research before ever speaking to sales.”`,
+    'I work with SaaS, B2B tech and ecommerce brands, including Israeli teams selling into the US. I’m based in Israel and write in native US English.',
     'Not a fit: fake reviews, bulk posting or a promised number of upvotes.',
   ] },
-  { kind: 'faq', id: 'faq', h2: 'More questions owners ask', items: [
-    { q: 'How much do Reddit marketing services cost?', a: 'It depends on how many subreddits and posts. Send me your brand and the topic and I’ll price it.' },
-    { q: 'Why does Reddit matter for Google and AI answers?', a: 'Reddit threads rank in Google and feed ChatGPT, Perplexity and Google AI Overviews. One honest recommendation keeps working long after the thread goes quiet.' },
-    { q: 'Organic posts or Reddit Ads?', a: 'Ads are fast and labeled as ads. Organic posts earn trust slowly and keep ranking. I’ll tell you which one fits.' },
-    { q: 'How do you measure it?', a: 'Views and upvotes show attention. Replies, visits, branded searches and leads show if it paid off.' },
-    { id: 'risk-review', q: 'Can you review my Reddit plan before I post?', a: 'Yes. I read the subreddits, the old threads and the search results. Then I tell you where to post, where to stay quiet and what to fix on your site first.' },
+  { kind: 'text', id: 'cost', h2: 'What Reddit marketing costs, and what moves the price', answer: 'It depends on the work. I price it after I look at your brand.', lines: [
+    'What moves the price: how many subreddits, how many posts and comments a month, and whether the brand account needs building first.',
+    'Reddit ads are priced on their own, and your ad spend is paid to Reddit.',
+  ] },
+  { kind: 'faq', id: 'faq', h2: 'Reddit marketing questions owners ask', items: [
+    { q: 'Why does Reddit matter for Google and AI answers?', a: 'Google and OpenAI both have data deals with Reddit, and Reddit threads show up in Google and in AI answers. How I work on that is on [Reddit AEO](/reddit-aeo).' },
+    { q: 'Do you use aged or bought accounts?', a: 'No. I don’t use aged or bought accounts, or bought upvotes.' },
+    { q: 'How do you measure Reddit marketing?', a: 'Views and upvotes show attention. Replies, visits, branded searches and leads show whether it paid off.' },
+    { id: 'risk-review', q: 'Can you review my Reddit plan before I post?', a: 'Yes. I read the subreddits, the old threads and the search results. Then I tell you where to post, where to stay quiet and what to fix first.' },
   ] },
 ];
 
@@ -215,13 +240,14 @@ export const CLAIM_PAGES: Record<string, ClaimContent> = {
   },
   reddit: {
     claim: 'reddit', path: '/reddit-marketing-services',
-    title: 'Reddit Marketing Services | Real Recommendations, No Bans',
-    description: 'Reddit marketing services: subreddit research, organic posts and comments that don’t get removed, and Reddit Ads advice. The method behind my 405,000-view post.',
+    title: 'Reddit Marketing Services | Get Recommended Where Buyers Ask',
+    description: 'Reddit marketing services for B2B and SaaS brands: subreddit research, organic posts and comments, brand account management. No fake accounts or bought upvotes.',
     h1: 'Reddit marketing services',
-    photo: SHARE,
+    photo: REDDIT_PICS.post405,
+    hero: REDDIT_PICS.post405,
     glance: [
-      ['My own post', '405,000 views'],
-      ['You get', 'Research, posts, comments, page fixes'],
+      ['My own post', '405,000 views, no paid promotion'],
+      ['You get', 'Research, posts, comments, account management'],
       ['Never', 'Fake accounts, bought upvotes, link drops'],
       ['Price', 'Priced after I look at your brand'],
     ],
@@ -230,7 +256,7 @@ export const CLAIM_PAGES: Record<string, ClaimContent> = {
     formTitle: 'Send me your brand and the Reddit topic you want to test.',
     formBody: 'You get a reply on where your brand can take part and where it should stay quiet.',
     pick: 'A',
-    versions: one({ answer: 'I get real people recommending your brand on Reddit. No bans.', blocks: reddit }),
+    versions: one({ answer: 'I’m Zechariah Tokar, and I help your brand get recommended in the subreddits your buyers already read.', blocks: reddit }),
   },
   local: {
     claim: 'local', path: '/local-seo-services',
