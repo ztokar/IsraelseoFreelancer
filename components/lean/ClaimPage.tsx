@@ -12,8 +12,8 @@ export interface Result { who: string; role: string; win: string; say?: string; 
 // One block of a service page. Headings are the questions buyers ask; `answer` is the one bold line under it.
 export type Block =
   | { kind: 'results'; id?: string; h2: string; answer?: string; items: Result[]; after?: string }
-  | { kind: 'text'; id?: string; h2: string; answer?: string; list?: string[]; lines?: string[]; after?: string }
-  | { kind: 'steps'; id?: string; h2: string; answer?: string; steps: { h: string; p: string }[] }
+  | { kind: 'text'; id?: string; h2: string; answer?: string; list?: string[]; lines?: string[]; after?: string; pic?: Photo }
+  | { kind: 'steps'; id?: string; h2: string; answer?: string; steps: { h: string; p: string }[]; pic?: Photo }
   | { kind: 'table'; id?: string; h2: string; answer?: string; head: string[]; rows: string[][]; buy?: { label: string; href: string }[]; after?: string }
   | { kind: 'about'; id?: string; h2: string; answer: string; lines: string[] }
   | { kind: 'faq'; id?: string; h2: string; items: { q: string; a: string; id?: string }[] };
@@ -30,6 +30,7 @@ export interface ClaimContent {
   description: string;
   h1: string;
   photo: Photo; // share image
+  hero?: Photo; // the page's main picture, shown under the facts strip (made for the page; the main Google Images picture)
   glance: [string, string][]; // four facts under the hero
   serviceType: string;
   primary?: { label: string; href: string; external?: boolean };
@@ -56,6 +57,24 @@ const Head2: React.FC<{ h2: string; answer?: string; wide?: boolean }> = ({ h2, 
     {answer && <p className={`ans ${wide ? 'widea' : ''}`}>{rich(answer)}</p>}
   </>
 );
+
+// A picture made for this section (a graphic or screenshot), full width under the section so the words in it stay readable.
+// A real <img> with its own file name, so Google Images can read it.
+const Pic: React.FC<{ p: Photo; eager?: boolean; cls?: string }> = ({ p, eager, cls }) => {
+  const small = p.src.replace(/-1600\.webp$/, '-800.webp');
+  // Made-for-page graphics also come in a tall phone version (900x1200, bigger type): name-m.webp.
+  const tall = /-1600\.webp$/.test(p.src) ? p.src.replace(/-1600\.webp$/, '-m.webp') : '';
+  return (
+    <figure className={cls || 'pic'}>
+      <picture>
+      {tall && <source media="(max-width: 700px)" srcSet={tall} width={900} height={1200} />}
+      <img src={p.src} srcSet={small !== p.src ? `${small} 800w, ${p.src} 1600w` : undefined} sizes="(max-width: 900px) 100vw, 1100px"
+        alt={p.alt} width={p.w} height={p.h} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? { fetchpriority: 'high' } : {})} />
+      </picture>
+      {p.caption && <figcaption>{p.caption}</figcaption>}
+    </figure>
+  );
+};
 
 export const renderBlock = (b: Block, i: number) => {
   switch (b.kind) {
@@ -88,14 +107,14 @@ export const renderBlock = (b: Block, i: number) => {
             {b.lines && <div className="plain">{b.lines.map((t) => <p key={t}>{rich(t)}</p>)}</div>}
             {b.after && <p className="after">{rich(b.after)}</p>}
           </div>
-        </div></section>
+        </div>{b.pic && <div className="wrap"><Pic p={b.pic} /></div>}</section>
       );
     case 'steps':
       return (
         <section key={i} id={b.id} className="sec"><div className="wrap cols">
           <div><Head2 h2={b.h2} answer={b.answer} /></div>
           <ol className="steps">{b.steps.map((s) => <li key={s.h}><h3>{s.h}</h3><p>{rich(s.p)}</p></li>)}</ol>
-        </div></section>
+        </div>{b.pic && <div className="wrap"><Pic p={b.pic} /></div>}</section>
       );
     case 'table':
       return (
@@ -303,6 +322,7 @@ export const ClaimPage: React.FC<{ content: ClaimContent; version?: 'A' | 'C'; l
         </div>
         <p className="faces"><span>{FACES.map((f) => <img key={f} src={`/images/clients/${f}.webp`} alt="" width={40} height={40} />)}</span>Trusted by 45+ brands</p>
         <dl className="glance">{c.glance.slice(0, 4).map(([k, val]) => <div key={k}><dt>{k}</dt><dd>{rich(val)}</dd></div>)}</dl>
+        {c.hero && <Pic p={c.hero} eager cls="heropic" />}
       </div></section>
       <ScrollOrb />
       {v.blocks.map(renderBlock)}
