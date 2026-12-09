@@ -138,20 +138,20 @@ const reddit: Block[] = [
     ['Whose accounts post?', 'Using more than one account to get around a ban is ban evasion', 'No fake or bought accounts'],
     ['Do you buy upvotes?', 'Reddit counts “voting services” as vote manipulation', 'Never'],
     ['Will AI write the posts?', 'Reddit bars AI content that “presents itself as human-generated”', 'I check every post and comment before it goes up'],
-    ['Can you show your own Reddit?', 'Not a rule. Ask anyway', 'My own post: 405,000 views, 518 upvotes, 217 comments'],
+    ['Can you show your own Reddit?', 'Not a rule. Ask anyway', 'Yes: my own post and a client post are at the top of this page'],
   ], after: 'Buying fake engagement is also against US law. The FTC’s 2024 rule bans buying “fake indicators of social media influence.”' },
   { kind: 'text', id: 'us-launch', h2: 'Reddit marketing for a US launch', answer: 'For CMOs and founders taking a product to US buyers.', pic: REDDIT_PICS.trust, lines: [
     `Business buyers research on their own first. In the same [Reddit and SurveyMonkey survey](${SURVEY}), 83% of decision-makers “self-research before ever speaking to sales.”`,
     'I work with SaaS, B2B tech and ecommerce brands, including Israeli teams selling into the US. I’m based in Israel and write in native US English.',
     'Not a fit: fake reviews, bulk posting or a promised number of upvotes.',
   ] },
-  { kind: 'text', id: 'cost', h2: 'What Reddit marketing costs', answer: 'It depends on the work. I price it after I look at your brand.', lines: [
+  { kind: 'text', id: 'cost', h2: 'What Reddit marketing costs, and what moves the price', answer: 'It depends on the work. I price it after I look at your brand.', lines: [
     'What moves the price: how many subreddits, how many posts and comments a month, and whether the brand account needs building first.',
     'Reddit ads are priced on their own, and your ad spend is paid to Reddit.',
   ] },
   { kind: 'faq', id: 'faq', h2: 'Reddit marketing questions owners ask', items: [
     { q: 'Why does Reddit matter for Google and AI answers?', a: 'Google and OpenAI both have data deals with Reddit, and Reddit threads show up in Google and in AI answers. How I work on that is on [Reddit AEO](/reddit-aeo).' },
-    { q: 'Do you use aged or bought accounts?', a: 'No. Reddit’s rules forbid it, and I won’t put your brand at risk for it.' },
+    { q: 'Do you use aged or bought accounts?', a: 'No. I don’t use aged or bought accounts, or bought upvotes.' },
     { q: 'How do you measure Reddit marketing?', a: 'Views and upvotes show attention. Replies, visits, branded searches and leads show whether it paid off.' },
     { id: 'risk-review', q: 'Can you review my Reddit plan before I post?', a: 'Yes. I read the subreddits, the old threads and the search results. Then I tell you where to post, where to stay quiet and what to fix first.' },
   ] },
@@ -256,7 +256,7 @@ export const CLAIM_PAGES: Record<string, ClaimContent> = {
     formTitle: 'Send me your brand and the Reddit topic you want to test.',
     formBody: 'You get a reply on where your brand can take part and where it should stay quiet.',
     pick: 'A',
-    versions: one({ answer: 'I’m Zechariah Tokar. My Reddit marketing services get your brand recommended in the subreddits your buyers already read.', blocks: reddit }),
+    versions: one({ answer: 'I’m Zechariah Tokar, and I help your brand get recommended in the subreddits your buyers already read.', blocks: reddit }),
   },
   local: {
     claim: 'local', path: '/local-seo-services',
