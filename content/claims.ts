@@ -26,8 +26,6 @@ export const RES: Record<string, Result> = {
   therapy: { who: 'A local therapy practice', role: 'Before: generic AI content', win: '0 leads to up to 20 a month', say: 'Same site. My SEO system instead of AI slop.' },
   northstar: { who: 'North Star Ranch', role: 'Micro-wedding venue', win: '10+ leads a month', say: 'A site built to be the answer for its searches. Client figure.' },
   founder: { who: 'A founder', role: 'Reply to my AI SEO audit', win: '“WOW!! This deliverable is incredible!”', say: 'The audit found brand-name confusion and citation gaps.' },
-  reddit405: { who: 'My own Reddit post', role: 'Organic, no paid promotion', win: '405,000 views', say: '518 upvotes and 217 comments.' },
-  reddit12: { who: 'A client post', role: 'Written with the same method', win: '12,000 views' },
   rivka: { who: 'Rivka Neumann', role: 'Founder, Flyhost.me', win: '“He doesn’t just tick boxes, he cares.”', say: '“SEO isn’t about doing all the right things, it’s about bringing the right people to your site. That’s exactly what he does.”' },
   yehudah: { who: 'Yehudah Kreitenberg', role: 'CBDO, PayIP', win: '“Both creative and analytical, a rare combination”', say: '“Quickly understands how to deliver real results.”' },
   menachem: { who: 'Menachem Encaoua', role: 'Founder', win: '“Very knowledgeable and honest”', say: '“He took the time to understand my business and explained strategy in a way that was practical and easy to follow.”' },
@@ -104,7 +102,6 @@ const ai: Block[] = [
 // Pictures are made for the page (his rule: no photos of him on the Reddit pages).
 const RP = (f: string, alt: string) => ({ src: `/images/reddit/${f}-1600.webp`, alt, w: 1600, h: 900 });
 export const REDDIT_PICS = {
-  post405: RP('reddit-marketing-services-405k-view-post', 'Reddit marketing services result: one organic Reddit post with 405,000 views, 518 upvotes and 217 comments'),
   path: RP('reddit-marketing-agency-thread-to-buyer-path', 'How a Reddit marketing agency gets a brand into the threads that rank in Google and feed AI answers'),
   vs: RP('organic-reddit-marketing-vs-reddit-ads', 'Organic Reddit marketing compared with Reddit ads: speed, what happens when spending stops, how people read it, and Google and AI answers'),
   trust: RP('reddit-marketing-b2b-buyers-trust-peers', 'Who US business buyers trust most when they research: peer insights 73%, vendor websites 55%, AI chatbots 39%, from a 2026 Reddit and SurveyMonkey survey'),
@@ -117,11 +114,12 @@ export const REDDIT_PICS = {
 };
 const SURVEY = 'https://www.surveymonkey.com/newsroom/surveymonkey-and-reddit-the-hidden-b2b-journey-2026/';
 const reddit: Block[] = [
-  { kind: 'results', id: 'results', h2: 'Why Reddit marketing works, from my own posts', answer: 'Business buyers trust other buyers more than any vendor. Reddit is where they compare notes.', items: [RES.reddit405, RES.reddit12],
-    after: `In a [2026 survey Reddit ran with SurveyMonkey](${SURVEY}), 73% of US business decision-makers trusted peer insights most, above vendor websites at 55%.` },
-  { kind: 'text', id: 'included', h2: 'My Reddit marketing and management services', answer: 'Research first. Then only the posts and comments that fit the subreddit.', pic: REDDIT_PICS.path, list: [
+  { kind: 'text', id: 'why', h2: 'Why Reddit marketing works for B2B brands', answer: 'Business buyers trust other buyers more than any vendor. Reddit is where they compare notes.', pic: REDDIT_PICS.trust, lines: [
+    `In a [2026 survey Reddit ran with SurveyMonkey](${SURVEY}), 73% of US business decision-makers trusted peer insights most, above vendor websites at 55%.`,
+  ] },
+  { kind: 'text', id: 'included', h2: 'My Reddit marketing and management services', answer: 'Research first. Then only the posts and comments that fit the subreddit.', list: [
     'Subreddit and thread research: where your buyers compare options, and what they distrust',
-    'Reddit management day to day: posts, comments and replies for your brand, each one checked by me before it goes up',
+    'Reddit management day to day: posts, comments and replies for your brand',
     'A risk check before anything goes public: subreddit rules, account history, moderator habits',
     'Your free [Reddit Pro](/reddit-pro) business profile, set up and kept current',
     'A subreddit for your brand, set up and run: the name, the rules, the first members and the moderation',
@@ -129,7 +127,7 @@ const reddit: Block[] = [
     'Checks of what ChatGPT and Google’s AI say about your brand, and which threads they lean on',
     'Landing page fixes, so a click from a thread turns into a lead',
     'A monthly report: replies, visits, branded searches and leads',
-  ], after: 'Reddit’s own guide for businesses says to “establish a company account to maintain a professional presence.” Sometimes I’ll tell you to stay quiet in a subreddit and fix your website first. Want single posts written one at a time? See the [Reddit posting service](/reddit-posting-service).' },
+  ], after: 'Reddit’s own guide for businesses says to “establish a company account to maintain a professional presence.” Want single posts written one at a time? See the [Reddit posting service](/reddit-posting-service).' },
   { kind: 'text', id: 'organic-vs-ads', h2: 'Organic Reddit marketing vs Reddit ads', answer: 'Ads buy reach fast. Organic threads earn trust slowly and keep working.', pic: REDDIT_PICS.vs, lines: [
     'Reddit’s own spam rules point businesses that mostly post their own links to its ad platform. What a brand can still post is in my guide to [Reddit self-promotion rules](/reddit-self-promotion-rules).',
     'An organic thread can rank in Google and get quoted in AI answers long after it goes quiet. An ad stops when the budget does.',
@@ -139,21 +137,17 @@ const reddit: Block[] = [
     ['Whose accounts post?', 'Using more than one account to get around a ban is ban evasion', 'No fake or bought accounts'],
     ['Do you buy upvotes?', 'Reddit counts “voting services” as vote manipulation', 'Never'],
     ['Will AI write the posts?', 'Reddit bars AI content that “presents itself as human-generated”', 'I check every post and comment before it goes up'],
-    ['Can you show your own Reddit?', 'Not a rule. Ask anyway', 'Yes: my own post and a client post are at the top of this page'],
   ], after: 'Buying fake engagement is also against US law. The FTC’s 2024 rule bans buying “fake indicators of social media influence.”' },
-  { kind: 'text', id: 'us-launch', h2: 'Reddit marketing for a US launch', answer: 'For CMOs and founders taking a product to US buyers.', pic: REDDIT_PICS.trust, lines: [
+  { kind: 'text', id: 'us-launch', h2: 'Reddit marketing for a US launch', answer: 'For CMOs and founders taking a product to US buyers.', lines: [
     `Business buyers research on their own first. In the same [Reddit and SurveyMonkey survey](${SURVEY}), 83% of decision-makers “self-research before ever speaking to sales.”`,
-    'I work with SaaS, B2B tech and ecommerce brands, including Israeli teams selling into the US. I’m based in Israel and write in native US English.',
-    'Not a fit: fake reviews, bulk posting or a promised number of upvotes.',
+    'I’m based in Israel and write in native US English.',
   ] },
-  { kind: 'text', id: 'cost', h2: 'What Reddit marketing costs, and what moves the price', answer: 'It depends on the work. I price it after I look at your brand.', lines: [
+  { kind: 'text', id: 'cost', h2: 'What Reddit marketing costs, and what moves the price', answer: 'The scope sets the price.', lines: [
     'What moves the price: how many subreddits, how many posts and comments a month, and whether the brand account needs building first.',
     'Reddit ads are priced on their own, and your ad spend is paid to Reddit.',
   ] },
   { kind: 'faq', id: 'faq', h2: 'Reddit marketing questions owners ask', items: [
-    { q: 'Why does Reddit matter for Google and AI answers?', a: 'Google and OpenAI both have data deals with Reddit, and Reddit threads show up in Google and in AI answers. How I work on that is on [Reddit AEO](/reddit-aeo).' },
-    { q: 'Do you use aged or bought accounts?', a: 'No. I don’t use aged or bought accounts, or bought upvotes.' },
-    { q: 'How do you measure Reddit marketing?', a: 'Views and upvotes show attention. Replies, visits, branded searches and leads show whether it paid off.' },
+    { q: 'Why does Reddit matter for Google and AI answers?', a: 'Google and OpenAI both have data deals with Reddit. How I work on AI answers is on [Reddit AEO](/reddit-aeo).' },
     { id: 'risk-review', q: 'Can you review my Reddit plan before I post?', a: 'Yes. I read the subreddits, the old threads and the search results. Then I tell you where to post, where to stay quiet and what to fix first.' },
   ] },
 ];
@@ -244,12 +238,11 @@ export const CLAIM_PAGES: Record<string, ClaimContent> = {
     title: 'Reddit Marketing Services | Get Recommended Where Buyers Ask',
     description: 'Reddit marketing services for B2B and SaaS brands: subreddit research, organic posts and comments, brand account management. No fake accounts or bought upvotes.',
     h1: 'Reddit marketing services',
-    photo: REDDIT_PICS.post405,
-    hero: REDDIT_PICS.post405,
+    photo: REDDIT_PICS.path,
+    hero: REDDIT_PICS.path,
     glance: [
-      ['My own post', '405,000 views, no paid promotion'],
-      ['You get', 'Research, posts, comments, account management'],
-      ['Never', 'Fake accounts, bought upvotes, link drops'],
+      ['For', 'B2B, SaaS and ecommerce brands, Israeli teams selling into the US included'],
+      ['Not a fit', 'Fake reviews, bulk posting, a promised number of upvotes'],
       ['Price', 'Priced after I look at your brand'],
     ],
     serviceType: 'Reddit marketing',
