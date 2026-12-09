@@ -673,7 +673,7 @@ const redditAds = leaf({
     ] },
     { kind: 'text', id: 'choose', h2: 'How to choose a Reddit advertising agency', answer: 'Ask for cost per lead from a real account, with the spend attached.', list: [
       '**Cost per lead** from an account they ran, with the spend and the lead count',
-      '**How they test tracking**: the Reddit Pixel and the Conversions API',
+      '**How they test tracking**: the [Reddit Pixel](/reddit-pixel) and the Conversions API',
       '**Who writes the ads**, and whether each one is written for its subreddit or copied from other platforms',
       '**Who answers the comments** under the ads',
     ], after: `About the partner badge: Reddit calls its [Agency Partners](https://www.business.reddit.com/solutions/agency-partners-overview) “certified Reddit Ads experts.” The certification itself is free and open to anyone. The badge also needs a team of certified staff and a spend level Reddit doesn’t publish.` },

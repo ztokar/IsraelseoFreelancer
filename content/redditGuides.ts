@@ -89,8 +89,8 @@ export const REDDIT_GUIDES: RedditGuide[] = [
    "alt": "Ten sales shown as dots with five tracked, how much the Reddit Pixel alone catches"
   },
   "supports": "/reddit-ads-agency",
-  "release": "2026-12-16",
-  "live": false
+  "release": "2026-12-09",
+  "live": true
  },
  {
   "id": "r3",
@@ -111,8 +111,8 @@ export const REDDIT_GUIDES: RedditGuide[] = [
    "alt": "What Reddit Pro does and doesn't do for a business account"
   },
   "supports": "/reddit-marketing-services",
-  "release": "2026-12-16",
-  "live": false
+  "release": "2026-12-09",
+  "live": true
  },
  {
   "id": "r5",
@@ -133,8 +133,8 @@ export const REDDIT_GUIDES: RedditGuide[] = [
    "alt": "A subreddit that grew from 24 members in January to 23,000 by July 2026"
   },
   "supports": "/reddit-marketing-services",
-  "release": "2026-12-16",
-  "live": false
+  "release": "2026-12-09",
+  "live": true
  },
  {
   "id": "r7",
@@ -155,8 +155,8 @@ export const REDDIT_GUIDES: RedditGuide[] = [
    "alt": "Bar chart for Reddit GEO: one brand named in 100% of AI answers with its name in the question, about 15% without"
   },
   "supports": "/reddit-aeo",
-  "release": "2026-12-23",
-  "live": false
+  "release": "2026-12-09",
+  "live": true
  },
  {
   "id": "d8",
@@ -177,8 +177,8 @@ export const REDDIT_GUIDES: RedditGuide[] = [
    "alt": "Bar chart of Reddit brand mentions deleted within days: 1 in 5 overall, 43% in r/SaaS"
   },
   "supports": "/reddit-aeo",
-  "release": "2026-12-23",
-  "live": false
+  "release": "2026-12-09",
+  "live": true
  }
 ];
 export const LIVE_REDDIT_GUIDES = REDDIT_GUIDES.filter((g) => g.live);

@@ -123,7 +123,7 @@ const reddit: Block[] = [
     'Subreddit and thread research: where your buyers compare options, and what they distrust',
     'Reddit management day to day: posts, comments and replies for your brand, each one checked by me before it goes up',
     'A risk check before anything goes public: subreddit rules, account history, moderator habits',
-    'Your free Reddit Pro business profile, set up and kept current',
+    'Your free [Reddit Pro](/reddit-pro) business profile, set up and kept current',
     'A subreddit for your brand, set up and run: the name, the rules, the first members and the moderation',
     'The threads that mention your brand, watched, with a note on what people say',
     'Checks of what ChatGPT and Google’s AI say about your brand, and which threads they lean on',
